@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Man Sayarbah</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:radial-gradient(circle at 50% 15%,#3b1f94,#0b0720 70%) fixed;display:flex;justify-content:center;overflow-x:hidden}
+.w{position:relative;z-index:2;width:min(94%,520px);padding:18px 0 30px;text-align:center}
+h1{font-size:1.6rem;margin:6px 0 4px;letter-spacing:1px;background:linear-gradient(90deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 10px;opacity:.85}
+.pill{display:inline-block;padding:7px 18px;border-radius:999px;font-weight:800;font-size:.9rem;transition:background .3s,transform .3s}
+.pill.on{background:#16a34a}.pill.off{background:#6b7280;transform:scale(.92)}
+#lvl{display:flex;justify-content:space-between;font-weight:800;margin:16px 4px 6px}
+#bar{height:8px;border-radius:99px;background:#ffffff22;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#fbbf24);transition:width .5s}
+#q{border:2px solid #fbbf24;border-radius:24px;padding:18px;font-weight:800;font-size:1.2rem;margin:16px 0;background:#0008;min-height:3em;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px #fbbf2433}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;color:#fff;cursor:pointer;font-weight:700;font-family:inherit}
+.o{background:#0008;border:2px solid #fbbf24;border-radius:999px;padding:13px 10px;font-size:.95rem;transition:background .2s,transform .15s}
+.o:active{transform:scale(.95)}
+.o.sel{background:#f59e0b;color:#000}.o.ok{background:#16a34a}.o.gone{visibility:hidden}
+.ll{display:flex;gap:10px;justify-content:center;margin:18px 0 10px}
+.ll button{background:#1e3a8a;border-radius:14px;padding:10px 16px;font-size:.95rem}
+.ll button:disabled{opacity:.4;cursor:default}
+#feed{min-height:3.2em;font-weight:800;font-size:1.1rem;white-space:pre-line}
+#feed.re{cursor:pointer;color:#fbbf24}
+#res{display:none;margin-top:12px;border:2px solid #fbbf24;border-radius:20px;padding:14px;background:#0008}
+.rt{font-weight:800;margin-bottom:10px}
+.rb{height:14px;border-radius:99px;background:#ffffff22;overflow:hidden}
+#rf{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#fbbf24,#ef4444);transition:width 1.6s}
+#rv{margin-top:12px;font-weight:800;font-size:1.15rem}
+#mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:5;background:#ffffff22;border-radius:50%;width:42px;height:42px;font-size:1.1rem}
+.fl{position:fixed;bottom:-50px;z-index:1;font-size:26px;pointer-events:none;opacity:.5;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg);opacity:.1}}
+</style>
+</head>
+<body>
+<div class="w">
+  <button id="mute">🔊</button>
+  <h1>MAN SAYARBAH ELMALYOUN 💰</h1>
+  <p class="sub">Rlx 😌 kat7eydi follow w katrodiha</p>
+  <div id="pill" class="pill on">Following ✅</div>
+  <div id="lvl"><span id="n"></span><span id="gain"></span></div>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="q"></div>
+  <div id="opts"></div>
+  <div class="ll"><button id="l50">50:50</button><button id="lfr">📞 Sa7bi</button></div>
+  <div id="feed"></div>
+  <div id="res"></div>
+</div>
+<script>
+const Q=[
+['Rlx… kat7eydi follow w katrodiha ?',['Iyeh, w mn be3d','La, ghi ana mdepresya','Mrt','Rlx katsewlni']],
+['Are you crazy ?',['Yes, 100% 🤪','Nta li crazy','Mra mra','Bonani howa']],
+['Are you psycho ?',['Yes 😈','No 😇','Ghir mnin kanjou3 🍕','Nta li psycho, mchi ana 😤']],
+['Wach kadiri ladrogue ?',['Knskr ghi b atay 🍵','Arnabat w dakchi 🐰','9ar9obi w fanid 🍬','Rlx nta 7mar 🫏']],
+['Wach ki3ajbok driyat ?',['Ah 😏','Ah, w nta ? 👀','Hhh la 😂','La, ghir nta ma kat3jbnich 💀']],
+['Wach katcrachi 3liya ?',['Iyeh, bzaf 😂','La, ma kanqdrch 😇','Iyeh, w ghadi nzid 😈','Hhhh, mzyan ghir tb3d 🏃']],
+['Wach mabghitich tkhrji ?',['Iyeh, mabghitich','La, bghit nkhrj 😍','Mn be3d, mazal 😴','La, mabghitch nkhrj m3ak 💀']],
+['Wach khass doctor ?',['Iyeh, mn zman 🩺','La, ana mzyan 😎','Nta li khasek doctor 🩺','Doctor li khassou doctor 🤕']],
+['Nchof chi blassa t3jebha ?',['Starbucks ☕','Paul 🥐','Columbus Café','Café Maure 🍵']],
+['Wach rak jahza l 1 000 000 DH ?',['Iyeh, jahz 🤑','Bssa7 ? 🤔','La, rak ghir kat7lm 🤡','Ana dima jahza 😎']]
+];
+const L=['100','200','300','500','1 000','2 000','4 000','8 000','16 000','1 000 000'];
+const R=['Hhhh 😂 jawab mqbol!','Ah, hakka kayban 😏','Mzyan, kmmel 😎','Hadi ghribba 🤔😂','Sa7it 💪','Ok, ghadi nsjjlha 📝😂'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const $=id=>document.getElementById(id);
+const q=$('q'),opts=$('opts'),feed=$('feed'),l50=$('l50'),lfr=$('lfr');
+let lv=0,sel=-1,lock=false,over=false,ac,ans=[];
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=300+Math.random()*500;o.type='square';g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.12);}catch(_){}}
+function show(){
+  lock=false;sel=-1;feed.className='';feed.textContent='';
+  $('n').textContent='Question '+(lv+1)+'/10';
+  $('gain').textContent='💰 '+(lv?L[lv-1]:'0')+' DH';
+  $('fill').style.width=(lv*10)+'%';
+  q.textContent=Q[lv][0];opts.innerHTML='';
+  Q[lv][1].forEach((t,i)=>{const b=document.createElement('button');b.className='o';b.textContent='ABCD'[i]+': '+t;b.onclick=()=>choose(i);
+    if(Q[lv][2]===i){const run=e=>{e.preventDefault();b.style.position='fixed';b.style.zIndex=5;const w=b.offsetWidth,h=b.offsetHeight;b.style.left=(10+Math.random()*Math.max(1,innerWidth-w-20))+'px';b.style.top=(10+Math.random()*Math.max(1,innerHeight-h-20))+'px';};b.onclick=run;b.onmouseenter=run;b.ontouchstart=run;}
+    opts.appendChild(b);});
+}
+function choose(i){
+  if(lock||over)return;beep();
+  const bs=opts.children;
+  if(sel===i){
+    lock=true;bs[i].className='o ok';ans.push(i);jingle(true);
+    if(lv===9){over=true;$('fill').style.width='100%';$('gain').textContent='💰 1 000 000 DH';feed.className='re';feed.textContent='🎉 MABROUK! Rbe7ti 1 000 000 DH 💰🤑\nWalakin… you need a doctor 🩺😂\n(dgh hna bach t3awd)';[0,1,2].forEach(k=>setTimeout(()=>jingle(true),k*350));result();return;}
+    feed.textContent=pick(R)+'\n✅ '+L[lv]+' DH';
+    lv++;setTimeout(show,1500);
+  }else{
+    sel=i;[...bs].forEach((b,k)=>{if(!b.classList.contains('gone'))b.className='o'+(k===i?' sel':'')});
+    feed.textContent='Réponse finale ? 🤔\n(dgh mra khra 3la nafs ljawab)';
+  }
+}
+function getAC(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac;}
+function tone(f,t,d,type,v){try{const c=getAC(),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02);}catch(_){}}
+let muted=false,mus=null,stp=0;
+const PAT=[110,110,164.8,110,130.8,110,196,110,98,98,146.8,98,123.5,98,185,98];
+function musicOn(){if(mus||muted)return;mus=setInterval(()=>{if(muted)return;const t=getAC().currentTime+.05,f=PAT[stp%PAT.length];tone(f,t,.3,'triangle',.06);if(stp%2===0)tone(f/2,t,.4,'sine',.08);if(stp%8===0)tone(f*4,t,.6,'sine',.015);stp++;},280);}
+function musicOff(){clearInterval(mus);mus=null;}
+function jingle(ok){try{const t=getAC().currentTime;(ok?[523,659,784,1046]:[300,240,180,120]).forEach((f,i)=>tone(f,t+i*.12,.25,ok?'triangle':'sawtooth',.07));}catch(_){}}
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted)musicOff();else musicOn();};
+document.addEventListener('pointerdown',musicOn,{once:true});
+function result(){
+  const r=$('res');r.style.display='block';
+  r.innerHTML='<div class="rt">📊 Tahlil dyal jawabatek…</div><div class="rb"><div id="rf"></div></div><div id="rv">⏳</div>';
+  setTimeout(()=>{$('rf').style.width='100%';},100);
+  setTimeout(()=>{$('rv').innerHTML='🧠 Natija: nta <b>7m9a 100%</b> 🤪<br>Bnit 3la '+ans.length+' jawabat dyalek';beep();},1900);
+}
+function start(){lv=0;over=false;ans=[];$('res').style.display='none';l50.disabled=false;lfr.disabled=false;show();}
+l50.onclick=()=>{
+  if(lock||over||l50.disabled)return;
+  const w=[0,1,2,3].filter(x=>x!==sel).sort(()=>Math.random()-.5).slice(0,2);
+  w.forEach(x=>opts.children[x].className='o gone');
+  l50.disabled=true;
+};
+lfr.onclick=()=>{
+  if(lock||over||lfr.disabled)return;
+  const g=Math.floor(Math.random()*4);
+  feed.textContent='📞 Sa7bek: « Ana kan nsa7ek tkhtar '+'ABCD'[g]+' »';
+  lfr.disabled=true;
+};
+feed.onclick=()=>{if(over)start();};
+const pill=$('pill');let on=true;
+function setF(v){on=v;pill.textContent=v?'Following ✅':'Unfollowed ❌';pill.className='pill '+(v?'on':'off');}
+pill.onclick=()=>setF(!on);setInterval(()=>setF(!on),2000);
+const emo=['💰','🤑','💎','🎩','🩺','😌','🤪'];
+setInterval(()=>{const s=document.createElement('span');s.className='fl';s.textContent=pick(emo);s.style.left=Math.random()*95+'vw';s.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),13000);},900);
+start();
+</script>
+</body>
+</html>
